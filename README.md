@@ -41,7 +41,7 @@ It prints when each phrase starts, and mouths move with the voice in the next re
 
 ## What to expect
 
-- **It is slow.** On a 2-core machine it draws about 1 to 2 frames a second, so a 20-second video takes about 5 to 10 minutes. A stopped render carries on where it left off.
+- **It is slow.** On a 2-core machine it draws about 1 frame a second, so a 20-second video takes about 10 minutes. A stopped render carries on where it left off.
 - **It is free of video credits, but Claude still uses your plan's limits** to write the story code. Rendering itself uses almost none.
 - **The look is clean 3D cartoon,** not film quality.
 

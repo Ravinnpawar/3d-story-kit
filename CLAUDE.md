@@ -30,7 +30,7 @@ This repo makes 3D cartoon videos with three.js in a headless browser. No GPU an
 - Hide what is not in the shot with `.visible=false`.
 
 ## Limits
-- Rendering runs at about 1 to 2 frames a second on 2 cores. If commands have a time limit, run `npm run video` in the background or again: finished ranges are kept. Editing the story clears them.
+- Rendering runs at about 1 frame a second on 2 cores. If commands have a time limit, run `npm run video` in the background or again: finished ranges are kept. Editing the story clears them.
 - You cannot hear the result. Ask the user to check the voice and the music balance.
 
 ## Rules
