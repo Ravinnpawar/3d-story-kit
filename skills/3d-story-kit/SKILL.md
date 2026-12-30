@@ -14,7 +14,7 @@ Makes 3D cartoon videos with three.js in a headless browser. No GPU and no paid 
 3. Set `width`, `height`, `seconds` and `sounds` in `project.json`.
 4. Design new characters in `src/actors.js`. Pebble is a demo: do not ship it as the user's character.
 5. Write the shots in `src/story.js`.
-6. If there is a recording, run `python3 tools/voice.py file.mp3` and time the shots to the phrases it prints.
+6. Sound, before timing the shots. Default: write `script.txt` and run `npm run speak`. It uses free offline voices and prints the exact time of every line; use those times in `src/story.js`. Give each character its own voice, and tell the user it is a computer voice. If the user has a recording, run `python3 tools/voice.py file.mp3` instead. Do not use a paid voice service unless the user asks for it.
 7. Run `npm run sheet`, look at `out/sheet.jpg`, fix what is wrong, and show it to the user.
 8. Render with `npm run video` only after the user agrees. Then send `out/video.mp4`.
 
@@ -24,7 +24,7 @@ In the copied folder: `npm install`, then `npx playwright install chromium` if n
 ## Engine (`src/engine.js`, import only)
 - `shoot({name,cam,base,blur,t,u})` draws a frame. `cam` is `{p:[x,y,z],l:[x,y,z],f}`: position, look-at point, vertical field of view. `base` is that shot's average camera. The blurred backdrop is drawn once per `name`, so every new camera position needs a new name.
 - `words(text,x,y,size,colour,scale,rotation)`: x and y run from 0 to 1. Call it after `shoot`.
-- `keys(t,[[time,value],...])` for quick eye darts, `ease`, `back` (pop with overshoot), `lerp`, `blinks(t,[times])`, `voice(t)` for mouths.
+- `keys(t,[[time,value],...])` for quick eye darts, `ease`, `back` (pop with overshoot), `lerp`, `blinks(t,[times])`, `voice(t,'name')` for that speaker's mouth, `LINES` (every line's `who`, `start`, `end`, `text`).
 - Building blocks: `mesh`, `ball`, `tube`, `eye`, `M` (material), `cvT` (texture painted on a canvas), `table`. Add characters and props to `ACTORS`.
 
 ## What makes it look good
@@ -34,6 +34,9 @@ In the copied folder: `npm install`, then `npx playwright install chromium` if n
 - Face parts sit on the body with a `surf(x,y)` function. Lift flat shapes by about 0.04 so the body does not cut through them.
 - Keep words out of the bottom fifth and the right edge of vertical videos, where the app's buttons are.
 - Hide what is not in the shot with `.visible=false`.
+
+## Voices
+Run `python3 tools/speak.py --voices`. The first letter is the language (a American, b British, h Hindi, e Spanish, f French, i Italian, p Portuguese), the second is f or m. Write Hindi in Devanagari. Short sentences and punctuation make it sound more natural. Voices are calm: they do not whisper, laugh or shout.
 
 ## Limits
 - Rendering runs at about 1 frame a second on 2 cores. If commands have a time limit, run `npm run video` in the background or again: finished ranges are kept. Editing the story clears them.

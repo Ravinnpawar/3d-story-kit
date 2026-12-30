@@ -1,0 +1,6 @@
+# The demo's words. Change them, then run: npm run speak
+narrator = bm_george
+pebble = am_puck 1.05
+
+narrator @1.0: Somebody ate the cake.
+pebble @4.2: Hello! Tell me your story.

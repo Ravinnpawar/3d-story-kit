@@ -56,8 +56,9 @@ function txt0(s,x,y,z,f='#ffd23f',k=1,r=0,st='#141b3f'){if(k<=0)return;g.save();
 export const words=(s,x,y,z,f,k,r)=>txt0(s,x*W,y*H,z*Math.min(W,H),f,k,r);
 // keys(t,[[time,value],...]): quick eased steps, good for eye darts
 export function keys(t,k){let v=k[0][1];for(let i=1;i<k.length;i++)v=lerp(v,k[i][1],ease((t-k[i][0])/.16));return v}
-// mouth openness at time t, 0..1, from voice.json (made by tools/voice.py)
-export const voice=t=>{const e=window.VOICE||[],i=Math.round(t*30);return cl((e[i]||0)*.65+(e[i-1]||0)*.35)};
+// mouth openness at time t, 0..1. With tools/speak.py, voice(t,'pebble') moves only when pebble speaks.
+export const LINES=window.LINES||[];
+export const voice=(t,who)=>{if(who&&LINES.length&&!LINES.some(l=>l.who===who&&t>=l.start-.05&&t<=l.end+.05))return 0;const e=window.VOICE||[],i=Math.round(t*30);return cl((e[i]||0)*.65+(e[i-1]||0)*.35)};
 export const blinks=(t,times)=>Math.max(0,...times.map(a=>1-Math.abs(t-a)/.09));
 export function start(draw){window.frame=(t,q=.93)=>{draw(t);return out.toDataURL('image/jpeg',q).slice(23)};window.ready=document.fonts.load('80px Lilita').then(()=>true)}
 export {T,S,M,mesh,cvT,ball,tube,eye,rnd,cl,lerp,ease,back,rings,wood,barkB,blush,glowT};

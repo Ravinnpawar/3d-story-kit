@@ -4,7 +4,7 @@ Make 3D cartoon videos by telling Claude your story. The pictures are drawn with
 
 ![Demo](docs/demo.jpg)
 
-You get a moonlit forest, soft lighting, characters that blink and talk, words on screen, original music and sound effects. It makes vertical Shorts and Reels (1080×1920) or widescreen episodes (1920×1080).
+You get a moonlit forest, soft lighting, characters that blink and talk with free voices, words on screen, original music and sound effects. It makes vertical Shorts and Reels (1080×1920) or widescreen episodes (1920×1080).
 
 ## Add it to Claude
 
@@ -40,15 +40,21 @@ npm run video     # the finished video: out/video.mp4
 
 Change the story in `src/story.js`, the characters in `src/actors.js`, and the size, length and sounds in `project.json`.
 
-## Add a voice
+## Give it a voice, free
 
-Record yourself or use any voice tool you have the rights to, then run:
+Write who says what in `script.txt`, then run `npm run speak`:
 
-```bash
-python3 tools/voice.py narration.mp3
+```
+narrator = bm_george
+pebble = am_puck
+
+narrator: Somebody ate the cake.
+pebble: It was not me!
 ```
 
-It prints when each phrase starts, and mouths move with the voice in the next render.
+Each character gets its own voice, and mouths move in time. The voices come from [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), an open model under the Apache 2.0 licence. It runs on your own machine, with no account, key or credits. The first run downloads about 120 MB. There are English, Hindi, Spanish, French, Italian and Portuguese voices: `python3 tools/speak.py --voices` lists them.
+
+**Prefer a real voice?** Record yourself, or use any voice tool you have the rights to, and run `python3 tools/voice.py narration.mp3`.
 
 ## What to expect
 
