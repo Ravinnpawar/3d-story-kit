@@ -1,0 +1,8 @@
+{
+  "name": "ravinnpawar-kits",
+  "description": "Free video-making kits by Ravindra Pawar",
+  "owner": { "name": "Ravindra Pawar" },
+  "plugins": [
+    { "name": "3d-story-kit", "source": "./", "description": "Make 3D cartoon videos by telling Claude your story. No GPU and no video credits." }
+  ]
+}

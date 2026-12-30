@@ -6,21 +6,32 @@ Make 3D cartoon videos by telling Claude your story. The pictures are drawn with
 
 You get a moonlit forest, soft lighting, characters that blink and talk, words on screen, original music and sound effects. It makes vertical Shorts and Reels (1080×1920) or widescreen episodes (1920×1080).
 
-## Use it with Claude
+## Add it to Claude
 
-**In the Claude app:** download this repo as a ZIP (Code → Download ZIP), attach it to a new chat and write:
+**Claude on the web or desktop**
+1. Open [claude.ai/plugins](https://claude.ai/plugins), click **Add**, then **Add marketplace**.
+2. Paste `https://github.com/Ravinnpawar/3d-story-kit` and add **3d-story-kit**.
+3. In a new chat, ask for your video:
 
-> Unzip this and read CLAUDE.md. Make a 20-second vertical video: a shy cloud is scared of thunder. Show me the picture sheet before you render.
+> Make a 20-second vertical 3D video: a shy cloud is scared of thunder. Show me the picture sheet before you render.
 
-Claude needs code execution turned on.
+**Claude Code**
 
-**In Claude Code:** clone the repo, open it and ask for your story. Claude reads `CLAUDE.md` by itself.
+```bash
+claude plugin marketplace add Ravinnpawar/3d-story-kit
+claude plugin install 3d-story-kit@ravinnpawar-kits
+```
+
+**No "Add marketplace" button?** Click **Code → Download ZIP** on this page, attach the ZIP to a chat and write: "Unzip this, read CLAUDE.md and make my video."
+
+Claude needs code execution turned on. In a company account, an admin may need to allow plugins.
 
 ## Use it by hand
 
 You need Node 20+, Python 3 with numpy and scipy, and ffmpeg.
 
 ```bash
+cd skills/3d-story-kit/kit
 npm install
 npx playwright install chromium
 npm run sheet     # one picture every second: out/sheet.jpg
