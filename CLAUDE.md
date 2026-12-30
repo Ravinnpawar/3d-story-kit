@@ -1,0 +1,39 @@
+# Instructions for Claude
+
+This repo makes 3D cartoon videos with three.js in a headless browser. No GPU and no paid video tool is needed. Reply in the user's language.
+
+## Workflow
+1. If the story is missing, ask one short question: who is it about, and vertical or widescreen? Otherwise start.
+2. Write the story and the narration text. Show the user the narration before building.
+3. Set `width`, `height`, `seconds` and `sounds` in `project.json`.
+4. Design new characters in `src/actors.js`. Pebble is a demo: do not ship it as the user's character.
+5. Write the shots in `src/story.js`.
+6. If there is a recording, run `python3 tools/voice.py file.mp3` and time the shots to the phrases it prints.
+7. Run `npm run sheet`, look at `out/sheet.jpg`, fix what is wrong, and show it to the user.
+8. Render with `npm run video` only after the user agrees. Then send `out/video.mp4`.
+
+## Setup
+`npm install`, then `npx playwright install chromium` if no browser is found. If that download is blocked, look for a Chromium or Playwright already on the machine; `tools/render.mjs` also tries `/opt/npm-tools`. Python needs numpy and scipy.
+
+## Engine (`src/engine.js`, import only)
+- `shoot({name,cam,base,blur,t,u})` draws a frame. `cam` is `{p:[x,y,z],l:[x,y,z],f}`: position, look-at point, vertical field of view. `base` is that shot's average camera. The blurred backdrop is drawn once per `name`, so every new camera position needs a new name.
+- `words(text,x,y,size,colour,scale,rotation)`: x and y run from 0 to 1. Call it after `shoot`.
+- `keys(t,[[time,value],...])` for quick eye darts, `ease`, `back` (pop with overshoot), `lerp`, `blinks(t,[times])`, `voice(t)` for mouths.
+- Building blocks: `mesh`, `ball`, `tube`, `eye`, `M` (material), `cvT` (texture painted on a canvas), `table`. Add characters and props to `ACTORS`.
+
+## What makes it look good
+- Big eyes, visible blinks every 2 to 3 seconds, and a small squash when something lands.
+- One clear action per shot. Change the shot every 2 to 6 seconds.
+- Portrait shots need the camera about 7 to 10 units away for a character about 2 units tall. Landscape can be closer.
+- Face parts sit on the body with a `surf(x,y)` function. Lift flat shapes by about 0.04 so the body does not cut through them.
+- Keep words out of the bottom fifth and the right edge of vertical videos, where the app's buttons are.
+- Hide what is not in the shot with `.visible=false`.
+
+## Limits
+- Rendering runs at about 1 to 2 frames a second on 2 cores. If commands have a time limit, run `npm run video` in the background or again: finished ranges are kept. Editing the story clears them.
+- You cannot hear the result. Ask the user to check the voice and the music balance.
+
+## Rules
+- Original characters only. Do not copy a known character, show or channel.
+- For children: gentle stories that are easy to follow, nothing frightening, and no pressure to buy or subscribe.
+- Give each video its own story instead of repeating a template.
