@@ -14,7 +14,7 @@ Makes 3D cartoon videos with three.js in a headless browser. No GPU and no paid 
 3. Set `width`, `height`, `seconds` and `sounds` in `project.json`.
 4. Design new characters in `src/actors.js`. Pebble is a demo: do not ship it as the user's character.
 5. Write the shots in `src/story.js`.
-6. Sound, before timing the shots. Default: write `script.txt` and run `npm run speak`. It uses free offline voices and prints the exact time of every line; use those times in `src/story.js`. Give each character its own voice, and tell the user it is a computer voice. If the user has a recording, run `python3 tools/voice.py file.mp3` instead. Do not use a paid voice service unless the user asks for it.
+6. Sound, before timing the shots. Default: write `script.txt` and run `npm run speak`. It uses free offline voices and prints the exact time of every line; use those times in `src/story.js`. Give each character its own voice, and tell the user it is a computer voice. For expressive Hindi, Marathi or other Indian voices, run `npm run act` (way B under Voices). If the user has a recording, run `python3 tools/voice.py file.mp3` instead. Do not use a paid voice service unless the user asks for it.
 7. Run `npm run sheet`, look at `out/sheet.jpg`, fix what is wrong, and show it to the user.
 8. Render with `npm run video` only after the user agrees. Then send `out/video.mp4`.
 
@@ -36,7 +36,22 @@ In the copied folder: `npm install`, then `npx playwright install chromium` if n
 - Hide what is not in the shot with `.visible=false`.
 
 ## Voices
-Run `python3 tools/speak.py --voices`. The first letter is the language (a American, b British, h Hindi, e Spanish, f French, i Italian, p Portuguese), the second is f or m. Write Hindi in Devanagari. Short sentences and punctuation make it sound more natural. Voices are calm: they do not whisper, laugh or shout.
+Two free ways. Ask which one if the user has not said; for Marathi or another Indian language other than Hindi, only B works.
+
+**A. Quick voices, made here.** `npm run speak`. Calm: they do not whisper, laugh or shout. `python3 tools/speak.py --voices` lists them. The first letter is the language (a American, b British, h Hindi, e Spanish, f French, i Italian, p Portuguese), the second is f or m. `pebble = am_puck 1.1 pitch=3` sets speed and pitch. Write Hindi in Devanagari, English words too (Claude = क्लॉड).
+
+**B. Expressive voices, also made here.** `npm run act`. Best for Hindi and Marathi reels. No graphics card, account or ZIP is needed. Read `colab/README.md` for the voices and how to write lines, then:
+1. Write `script.txt` in that format (`mirchi = Charvi hi pitch=3`) and show it to the user.
+2. Run `npm run act` in the background and check on it. The first run downloads about 5.5 GB. Then one second of speech takes about 12 seconds, so 40 seconds of lines take about 8 minutes. If it stops, run it again: finished lines are kept. Do not render video at the same time.
+3. Send the user `voice.mp3` and ask if every line is right, before you build the shots.
+4. Line not right? Change its words or voice and run it again: only that line is made. For another try at the same words, run `npm run act -- 2` (all lines, take 2).
+5. Time the shots to the printed times.
+
+If this machine has less than 7 GB of memory or cannot reach github.com, the user can make the same voices in [Google Colab](https://colab.research.google.com/github/Ravinnpawar/3d-story-kit/blob/main/skills/3d-story-kit/kit/colab/cartoon_voices.ipynb) and give you the ZIP: `python3 tools/voice.py voice.zip 2`.
+
+You cannot hear any of it: the user decides which voice is good.
+
+On-screen words can be in English or Devanagari letters. For other scripts, use English letters on screen.
 
 ## Limits
 - Rendering runs at about 1 frame a second on 2 cores. If commands have a time limit, run `npm run video` in the background or again: finished ranges are kept. Editing the story clears them.

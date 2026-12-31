@@ -1,0 +1,33 @@
+# Copies the open voice model (Maya 2 Native, Apache 2.0) into this repo's release "maya2-native-v1", in parts under
+# 2 GB, so that tools/act.py can download it from GitHub. Then it speaks a test script with it. Runs only by hand,
+# or when this file changes.
+name: voice model
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/voice-model.yml]
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy the model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view maya2-native-v1 >/dev/null 2>&1 || gh release create maya2-native-v1 --latest=false --title "Voice model: Maya 2 Native" --notes "An unchanged copy of the voice model used by tools/act.py. [Maya 2 Native](https://huggingface.co/maya-research/maya2-native) by Maya Research, Apache 2.0. The audio codec is [Mimi](https://huggingface.co/kyutai/mimi) by Kyutai, CC BY 4.0. The files are split in parts under 2 GB; files.json lists them."
+          pip install -q "huggingface_hub>=1"
+          python skills/3d-story-kit/kit/tools/mirror.py
+      - name: Speak a test
+        working-directory: skills/3d-story-kit/kit
+        run: |
+          mkdir -p ~/.cache/3d-story-kit/maya && mv /tmp/model ~/.cache/3d-story-kit/maya/model && touch ~/.cache/3d-story-kit/maya/model/complete
+          python3 tools/act.py colab/example.txt && mkdir -p /tmp/t && cp voice.mp3 lines.json /tmp/t/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-test
+          path: /tmp/t

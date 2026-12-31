@@ -5,3 +5,6 @@ voice.json
 lines.json
 *.mp3
 .env
+acted/
+voice.mp3
+__pycache__/

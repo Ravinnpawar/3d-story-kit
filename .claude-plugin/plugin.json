@@ -1,6 +1,6 @@
 {
   "name": "3d-story-kit",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Make 3D cartoon videos by telling Claude your story. No GPU and no video credits.",
   "author": { "name": "Ravindra Pawar", "url": "https://github.com/Ravinnpawar" },
   "repository": "https://github.com/Ravinnpawar/3d-story-kit",

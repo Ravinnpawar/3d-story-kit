@@ -60,5 +60,5 @@ export function keys(t,k){let v=k[0][1];for(let i=1;i<k.length;i++)v=lerp(v,k[i]
 export const LINES=window.LINES||[];
 export const voice=(t,who)=>{if(who&&LINES.length&&!LINES.some(l=>l.who===who&&t>=l.start-.05&&t<=l.end+.05))return 0;const e=window.VOICE||[],i=Math.round(t*30);return cl((e[i]||0)*.65+(e[i-1]||0)*.35)};
 export const blinks=(t,times)=>Math.max(0,...times.map(a=>1-Math.abs(t-a)/.09));
-export function start(draw){window.frame=(t,q=.93)=>{draw(t);return out.toDataURL('image/jpeg',q).slice(23)};window.ready=document.fonts.load('80px Lilita').then(()=>true)}
+export function start(draw){window.frame=(t,q=.93)=>{draw(t);return out.toDataURL('image/jpeg',q).slice(23)};window.ready=Promise.all([document.fonts.load('80px Lilita'),document.fonts.load('80px Lilita','\u0905')]).then(()=>true)}
 export {T,S,M,mesh,cvT,ball,tube,eye,rnd,cl,lerp,ease,back,rings,wood,barkB,blush,glowT};

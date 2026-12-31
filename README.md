@@ -52,7 +52,19 @@ narrator: Somebody ate the cake.
 pebble: It was not me!
 ```
 
-Each character gets its own voice, and mouths move in time. The voices come from [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), an open model under the Apache 2.0 licence. It runs on your own machine, with no account, key or credits. The first run downloads about 120 MB. There are English, Hindi, Spanish, French, Italian and Portuguese voices: `python3 tools/speak.py --voices` lists them.
+Each character gets its own voice, and mouths move in time. These voices come from [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), an open model under the Apache 2.0 licence. It runs on your own machine, with no account, key or credits. The first run downloads about 120 MB. There are English, Hindi, Spanish, French, Italian and Portuguese voices: `python3 tools/speak.py --voices` lists them. They are clear but calm.
+
+## Livelier Hindi and Marathi voices, also free
+
+```
+mirchi = Charvi hi pitch=3
+
+mirchi: [excited] रुको! मुझे किसी एनिमेटर ने नहीं बनाया!
+```
+
+Run `npm run act`, or just ask Claude for "expressive voices". It speaks Hindi, Marathi, English and nine more Indian languages on an ordinary computer: no graphics card, account or key. The first run downloads about 5.5 GB, and 40 seconds of speech takes about 8 minutes on 2 cores. It needs 7 GB of memory. [Voices, and how to write lines that sound good](skills/3d-story-kit/kit/colab/README.md).
+
+In a hurry, or short of memory? [The same voices in Google Colab](https://colab.research.google.com/github/Ravinnpawar/3d-story-kit/blob/main/skills/3d-story-kit/kit/colab/cartoon_voices.ipynb) use its free graphics card, when one is available.
 
 **Prefer a real voice?** Record yourself, or use any voice tool you have the rights to, and run `python3 tools/voice.py narration.mp3`.
 
@@ -68,4 +80,4 @@ Pebble, the demo character, is only a placeholder. Design your own characters an
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE): use it for anything, including paid work. The Lilita One font is installed from npm under the SIL Open Font License.
+The code is under the [MIT licence](LICENSE): use it for anything, including paid work. The Lilita One and Baloo 2 fonts are installed from npm under the SIL Open Font License. The expressive voices are made with [Maya 2 Native](https://huggingface.co/maya-research/maya2-native) by Maya Research (Apache 2.0) and the [Mimi](https://huggingface.co/kyutai/mimi) codec by Kyutai (CC BY 4.0). Unchanged copies are in this repo's releases.

@@ -1,0 +1,12 @@
+# name = Voice language pitch      (pitch 2 to 4 makes a small cartoon character)
+mirchi = Charvi hi pitch=3
+bill = Ritvik hi
+ketli = Malini mr
+kullu = Nakul mr pitch=3
+
+mirchi: [excited] रुको! मुझे किसी एनिमेटर ने नहीं बनाया!
+bill: सुनो! अठारह डॉलर निकालो, अभी के अभी!
+mirchi: [excited] बाप रे बाप! पूरे अठारह डॉलर? इतना महँगा!
+pause 1
+kullu: [excited] थांबा! माझ्यात गरम चहा ओतू नका!
+ketli: अरे बाळा, तू तर आगीत भाजून तयार झालास. चहाला घाबरतोस?
