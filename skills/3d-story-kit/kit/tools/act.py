@@ -72,7 +72,10 @@ def main():
         json.dump(todo,open('acted/todo.json','w'),ensure_ascii=False)
         sh(PY,os.path.join(HERE,'maya_cpu.py'),MODEL,DIR+'/src','acted/todo.json',env={**os.environ,'HF_HUB_OFFLINE':'1','TOKENIZERS_PARALLELISM':'false'})
     try:import numpy as np;from scipy.io import wavfile
-    except ImportError:sh(sys.executable,'-m','pip','install','-q','--break-system-packages','numpy','scipy');import numpy as np;from scipy.io import wavfile
+    except ImportError:
+        sh(sys.executable,'-m','pip','install','-q','--break-system-packages','numpy','scipy')
+        import importlib,site;site.addsitedir(site.getusersitepackages());importlib.invalidate_caches() # so that this run finds them too
+        import numpy as np;from scipy.io import wavfile
     SR=24000;t=.15;parts=[];lines=[]
     for (w,x,at),f in zip(rows,jobs):
         if w=='pause':t+=x;continue

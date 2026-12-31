@@ -13,6 +13,7 @@ List all voices: python3 tools/speak.py --voices
 These voices are calm. For Marathi and for real acting in Indian languages, use tools/act.py."""
 import json,os,re,subprocess,sys,time,urllib.request
 def need(*pkgs):subprocess.run([sys.executable,'-m','pip','install','-q','--break-system-packages',*pkgs],check=True)
+    import importlib,site;site.addsitedir(site.getusersitepackages());importlib.invalidate_caches() # so that this run finds them too
 try:import numpy as np;from scipy.io import wavfile
 except ImportError:need('numpy','scipy');import numpy as np;from scipy.io import wavfile
 KOKORO='https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
